@@ -1,0 +1,33 @@
+# Feature Specification: {{ project_name }}
+
+**Status**: Draft  
+**Active Profiles**: {{ profiles | join(', ') }}
+
+---
+
+## User Scenarios & Acceptance Criteria
+
+### User Story 1 (Priority: P1) 🎯 MVP
+
+**Goal**: Core feature objective for {{ project_name }}.
+
+**Independent Test**: Verification procedure for Story 1.
+
+**Acceptance Criteria**:
+1. Given prerequisite state, When action occurs, Then expected outcome happens.
+
+---
+
+## Technical Requirements
+
+- **TR-001**: System must support {{ project_name }} operating requirements.
+{% for tool in tools %}
+- Must integrate with tool: `{{ tool }}`
+{% endfor %}
+
+---
+
+## Out of Scope
+
+- Unrequested refactoring or features outside the defined scope.
+

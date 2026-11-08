@@ -1,0 +1,39 @@
+# System Architecture: {{ project_name }}
+
+---
+
+## 1. Overview
+
+System architecture and modular structure for {{ project_name }}.
+
+---
+
+## 2. Active Technology Profiles & Runtime Environment
+
+The project is governed by the following composable profiles:
+{% for profile in profiles %}
+- **{{ profile }}**
+{% endfor %}
+
+Required system binaries:
+{% for tool in tools %}
+- `{{ tool }}`
+{% endfor %}
+
+---
+
+## 3. Structural Boundaries & Layering
+
+- **Core / Domain**: Isolated business rules and data models.
+- **Engine Layer**: Registries, solvers, composition, and execution.
+- **Presentation / CLI**: User-facing interfaces, argument parsing, output formatters.
+
+---
+
+## 4. Agent Compatibility
+
+Supported agent adapters:
+{% for agent in agents %}
+- `{{ agent }}`
+{% endfor %}
+

@@ -1,0 +1,36 @@
+# {{ project_name }}
+
+A standardized repository configured with AI Dev Toolkit.
+
+---
+
+## Technology Stack
+
+- **Active Profiles**: {{ profiles | join(', ') }}
+- **Required Tools**: {{ tools | join(', ') }}
+
+---
+
+## Supported AI Agents
+
+{% for agent in agents %}
+- `{{ agent }}`
+{% else %}
+- Standard agent configurations
+{% endfor %}
+
+---
+
+## Quickstart
+
+Verify local environment:
+```bash
+ai doctor
+```
+
+Inspect configured rules and profiles:
+```bash
+ai list profiles
+ai list rules
+```
+

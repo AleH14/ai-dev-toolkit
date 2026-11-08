@@ -1,0 +1,51 @@
+# AI Coding Agent Guidelines: {{ project_name }}
+
+This document specifies the operational guidelines, environment expectations, and engineering rules for autonomous AI coding agents working on **{{ project_name }}**.
+
+---
+
+## Active Technology Profiles
+
+{% for profile in profiles %}
+- **{{ profile }}**
+{% else %}
+- (No profiles declared)
+{% endfor %}
+
+---
+
+## Required Toolchain
+
+Ensure the following tools are available in the local execution environment:
+{% for tool in tools %}
+- `{{ tool }}`
+{% else %}
+- (No external tools required)
+{% endfor %}
+
+---
+
+## Integrated Agent Adapters
+
+{% for agent in agents %}
+- `{{ agent }}`
+{% else %}
+- (No agent adapters specified)
+{% endfor %}
+
+---
+
+## Canonical Engineering Rules
+
+Autonomous agents MUST strictly abide by the following canonical directives:
+
+{% for rule in rules %}
+### {{ rule.id }}: {{ rule.title }}
+- **Domain**: `{{ rule.domain }}`
+- **Mandatory**: {{ rule.mandatory }}
+- **Directive**: {{ rule.content }}
+
+{% else %}
+- (No canonical rules injected)
+{% endfor %}
+
