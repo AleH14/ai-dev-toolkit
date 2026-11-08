@@ -7,4 +7,3 @@ __all__ = [
     "STANDARD_SKILLS",
     "SkillDefinition",
 ]
-

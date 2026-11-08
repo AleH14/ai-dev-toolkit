@@ -73,12 +73,14 @@ def test_list_agents_table_and_json(cli_runner: CliRunner) -> None:
     assert result_table.exit_code == 0
     assert "Supported Agent Adapters" in result_table.stdout
     assert "copilot" in result_table.stdout
+    assert "antigravity" in result_table.stdout
+    assert "devin" in result_table.stdout
 
     result_json = cli_runner.invoke(app, ["list", "agents", "--json"])
     assert result_json.exit_code == 0
     data = json.loads(result_json.stdout)
     agent_ids = {a["id"] for a in data}
-    assert {"copilot", "claude", "codex"}.issubset(agent_ids)
+    assert agent_ids == {"copilot", "claude", "codex", "antigravity", "devin"}
 
 
 def test_list_invalid_category(cli_runner: CliRunner) -> None:
@@ -91,4 +93,3 @@ def test_list_invalid_domain(cli_runner: CliRunner) -> None:
     """Verify invalid domain option returns exit code 2."""
     result = cli_runner.invoke(app, ["list", "rules", "--domain", "invalid_domain"])
     assert result.exit_code == 2
-

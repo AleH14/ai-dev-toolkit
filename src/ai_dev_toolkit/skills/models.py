@@ -12,4 +12,3 @@ class SkillDefinition(BaseModel):
     display_name: str
     description: str
     supported_agents: list[str] = Field(default_factory=list)
-

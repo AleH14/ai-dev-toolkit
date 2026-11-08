@@ -12,4 +12,3 @@ __all__ = [
     "STANDARD_PROFILES",
     "TechnologyProfile",
 ]
-

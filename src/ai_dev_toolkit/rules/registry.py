@@ -36,4 +36,3 @@ class RulesRegistry:
     def validate_rules(self, rule_ids: list[str]) -> list[str]:
         """Validate that all specified rule IDs exist. Return list of missing IDs."""
         return [rid for rid in rule_ids if rid not in self._rules]
-

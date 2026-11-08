@@ -30,4 +30,3 @@ class Rule(BaseModel):
     tags: list[str] = Field(default_factory=list)
     version: str = "1.0.0"
     mandatory: bool = True
-

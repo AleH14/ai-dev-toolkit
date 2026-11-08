@@ -74,4 +74,3 @@ def test_rules_registry_validate_rules() -> None:
     )
     assert missing == ["unknown/rule-one", "unknown/rule-two"]
     assert registry.validate_rules(["git/conventional-commits"]) == []
-

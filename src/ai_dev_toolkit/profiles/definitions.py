@@ -71,4 +71,3 @@ STANDARD_PROFILES: list[TechnologyProfile] = [
         suggested_skills=["sdd-workflow"],
     ),
 ]
-

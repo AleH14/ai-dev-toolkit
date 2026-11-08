@@ -22,4 +22,3 @@ STANDARD_SKILLS: list[SkillDefinition] = [
         supported_agents=["codex", "copilot", "claude"],
     ),
 ]
-

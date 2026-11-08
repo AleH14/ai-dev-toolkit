@@ -108,4 +108,3 @@ class TemplateEngine:
             raise TemplateError(f"Missing required template variable: {e}") from e
         except jinja2.TemplateError as e:
             raise TemplateError(f"Failed to render template '{template_name}': {e}") from e
-

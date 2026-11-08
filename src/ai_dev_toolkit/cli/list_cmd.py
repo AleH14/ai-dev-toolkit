@@ -11,7 +11,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from ai_dev_toolkit.adapters.definitions import STANDARD_AGENTS
+from ai_dev_toolkit.adapters.registry import AdapterRegistry
 from ai_dev_toolkit.profiles.engine import ProfileRegistry
 from ai_dev_toolkit.rules.models import RuleDomain
 from ai_dev_toolkit.rules.registry import RulesRegistry
@@ -138,7 +138,8 @@ def list_resources(
             console.print(table)
 
     elif category == ListCategory.AGENTS:
-        agents = STANDARD_AGENTS
+        registry = AdapterRegistry()
+        agents = registry.list_adapters()
         if is_json:
             data = [a.model_dump(mode="json") for a in agents]
             sys.stdout.write(json.dumps(data, indent=2) + "\n")

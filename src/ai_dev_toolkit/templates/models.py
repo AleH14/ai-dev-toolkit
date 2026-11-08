@@ -31,4 +31,3 @@ class RenderContext(BaseModel):
     agents: list[str] = Field(default_factory=list)
     rules: list[Rule] = Field(default_factory=list)
     extra_vars: dict[str, str] = Field(default_factory=dict)
-

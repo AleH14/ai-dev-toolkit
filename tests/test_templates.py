@@ -93,4 +93,3 @@ def test_custom_template_directory_override(tmp_path: Path) -> None:
     # Built-in fallback for other templates
     agents_rendered = engine.render_template("AGENTS.md.j2", context)
     assert "AI Coding Agent Guidelines: custom-project" in agents_rendered
-
