@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from typer.testing import CliRunner
 
 from ai_dev_toolkit.cli.main import app
@@ -24,9 +26,9 @@ def test_init_stub_help(cli_runner: CliRunner) -> None:
     assert "--dry-run" in result.stdout
 
 
-def test_init_stub_execution(cli_runner: CliRunner) -> None:
-    """Verify `ai init` execution outputs stub notice."""
-    result = cli_runner.invoke(app, ["init"])
+def test_init_stub_execution(cli_runner: CliRunner, tmp_path: Path) -> None:
+    """Verify `ai init` execution."""
+    result = cli_runner.invoke(app, ["init", "--dry-run", str(tmp_path)])
     assert result.exit_code == 0
     assert "init" in result.stdout.lower()
 
