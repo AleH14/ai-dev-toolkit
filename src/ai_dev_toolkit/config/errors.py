@@ -20,4 +20,3 @@ class ConfigValidationError(ConfigError):
             return base
         formatted_details = "\n  - ".join(self.details)
         return f"{base}\n  - {formatted_details}"
-

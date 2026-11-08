@@ -24,11 +24,23 @@ app = typer.Typer(
     add_completion=False,
 )
 
-# Register sub-commands
-app.add_typer(doctor.app, name="doctor")
-app.add_typer(init.app, name="init")
-app.add_typer(sync.app, name="sync")
-app.add_typer(list_cmd.app, name="list")
+# Register top-level commands
+app.command(
+    name="doctor",
+    help="Inspect host environment, toolchains, runtimes, and agent readiness.",
+)(doctor.doctor)
+app.command(
+    name="init",
+    help="Bootstrap a repository with AI Dev Toolkit standards, profiles, and agent configs.",
+)(init.init_project)
+app.command(
+    name="sync",
+    help="Reconcile canonical rules and templates with local repository.",
+)(sync.sync_project)
+app.command(
+    name="list",
+    help="List available profiles, rules, skills, and agents.",
+)(list_cmd.list_resources)
 
 state = CLIState()
 console = Console()
