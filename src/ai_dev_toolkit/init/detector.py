@@ -48,4 +48,3 @@ class TraitDetector:
                 seen_profiles.add(profile)
 
         return traits
-

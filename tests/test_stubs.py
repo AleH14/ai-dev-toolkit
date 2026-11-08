@@ -41,8 +41,14 @@ def test_sync_stub_help(cli_runner: CliRunner) -> None:
     assert "--check" in result.stdout
 
 
-def test_sync_stub_execution(cli_runner: CliRunner) -> None:
-    """Verify `ai sync` execution outputs stub notice."""
-    result = cli_runner.invoke(app, ["sync"])
+def test_sync_stub_execution(cli_runner: CliRunner, tmp_path: Path) -> None:
+    """Verify `ai sync` execution on initialized directory."""
+    from ai_dev_toolkit.init.models import InitOptions
+    from ai_dev_toolkit.init.orchestrator import InitOrchestrator
+
+    InitOrchestrator().initialize(
+        InitOptions(target_dir=tmp_path, profiles=["python"], agents=["copilot"])
+    )
+    result = cli_runner.invoke(app, ["sync", str(tmp_path)])
     assert result.exit_code == 0
     assert "sync" in result.stdout.lower()
