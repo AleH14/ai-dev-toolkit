@@ -83,6 +83,10 @@ class CopilotAdapter(BaseAgentAdapter):
                 "- Always use platform-agnostic path libraries (e.g. `pathlib.Path`).",
                 "- Never hardcode POSIX ('/') or Windows ('\\\\') separators in file paths.",
                 "",
+                "## Specification Template",
+                "",
+                "- Use `specs/spec-template.md` as the baseline template for new specifications.",
+                "",
             ]
         )
 

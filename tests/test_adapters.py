@@ -253,3 +253,18 @@ def test_adapter_registry_conflict_detection_custom() -> None:
     conflicts = custom_registry.detect_path_conflicts(["mock-a", "mock-b"])
     assert len(conflicts) == 1
     assert "shared/config.md" in conflicts[0]
+
+
+def test_all_adapters_reference_spec_template() -> None:
+    """Verify every standard adapter references specs/spec-template.md."""
+    registry = AdapterRegistry()
+    context = AdapterContext(
+        project_name="demo-app",
+        profiles=["python"],
+        tools=["python", "uv"],
+        rules=CANONICAL_RULES[:1],
+    )
+    for definition in registry.list_adapters():
+        adapter = registry.get_adapter(definition.id)
+        artifacts = adapter.generate(context)
+        assert any("specs/spec-template.md" in a.content for a in artifacts), definition.id

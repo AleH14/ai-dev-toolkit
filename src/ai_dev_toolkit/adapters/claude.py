@@ -73,6 +73,15 @@ class ClaudeAdapter(BaseAgentAdapter):
         else:
             lines.append("- (No canonical rules injected)")
 
+        lines.extend(
+            [
+                "",
+                "## Specification Template",
+                "",
+                "- Use `specs/spec-template.md` as the baseline template for new specifications.",
+            ]
+        )
+
         lines.append("")
         content = "\n".join(lines).strip() + "\n"
         return [

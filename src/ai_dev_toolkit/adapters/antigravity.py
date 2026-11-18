@@ -88,6 +88,16 @@ class AntigravityAdapter(BaseAgentAdapter):
             rel_link = f".agent/rules/{domain.value}.md"
             agents_md_lines.append(f"- [`{rel_link}`]({rel_link}) ({rule_count_str})")
 
+        agents_md_lines.extend(
+            [
+                "",
+                "## Specification Template",
+                "",
+                "When authoring a new feature, service, or technical story specification, "
+                "use [`specs/spec-template.md`](specs/spec-template.md) as the baseline.",
+            ]
+        )
+
         agents_md_content = "\n".join(agents_md_lines).strip() + "\n"
         artifacts.append(
             AgentOutputArtifact.create(

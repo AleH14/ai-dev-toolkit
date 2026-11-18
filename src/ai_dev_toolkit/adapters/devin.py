@@ -76,6 +76,15 @@ class DevinAdapter(BaseAgentAdapter):
             lines.append("No custom engineering rules specified.")
             lines.append("")
 
+        lines.extend(
+            [
+                "## Specification Template",
+                "",
+                "- Use `specs/spec-template.md` as the baseline template for new specifications.",
+                "",
+            ]
+        )
+
         content = "\n".join(lines).strip() + "\n"
         return [
             AgentOutputArtifact.create(
