@@ -18,8 +18,8 @@ CANONICAL_BLUEPRINTS: list[TemplateDefinition] = [
     ),
     TemplateDefinition(
         name="SPEC.md.j2",
-        target_relative_path=Path("spec.md"),
-        description="Feature specification blueprint with user stories and requirements",
+        target_relative_path=Path("specs/spec-template.md"),
+        description="Spec-driven development template (v2.0) for new feature and service specs",
         required_variables=["project_name"],
     ),
     TemplateDefinition(

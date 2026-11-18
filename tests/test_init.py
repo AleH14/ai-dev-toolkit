@@ -70,6 +70,7 @@ class TestInitOrchestrator:
         # Verify disk artifacts
         assert (target / "README.md").is_file()
         assert (target / "AGENTS.md").is_file()
+        assert (target / "specs" / "spec-template.md").is_file()
         assert (target / ".github" / "copilot-instructions.md").is_file()
         assert (target / "CLAUDE.md").is_file()
         assert (target / ".ai" / "sync-manifest.json").is_file()
@@ -82,6 +83,7 @@ class TestInitOrchestrator:
         assert manifest.active_profiles == ["python", "docker"]
         assert manifest.active_agents == ["copilot", "claude"]
         assert "README.md" in manifest.files
+        assert "specs/spec-template.md" in manifest.files
         assert ".github/copilot-instructions.md" in manifest.files
 
     def test_idempotent_reexecution(self, tmp_path: Path) -> None:

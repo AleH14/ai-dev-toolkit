@@ -93,3 +93,16 @@ def test_custom_template_directory_override(tmp_path: Path) -> None:
     # Built-in fallback for other templates
     agents_rendered = engine.render_template("AGENTS.md.j2", context)
     assert "AI Coding Agent Guidelines: custom-project" in agents_rendered
+
+
+def test_spec_template_blueprint_target_and_sections() -> None:
+    """Verify SPEC.md.j2 targets specs/spec-template.md and renders v2.0 sections."""
+    engine = TemplateEngine()
+    spec_def = next(b for b in engine.list_blueprints() if b.name == "SPEC.md.j2")
+    assert spec_def.target_relative_path == Path("specs/spec-template.md")
+
+    rendered = engine.render_template("SPEC.md.j2", RenderContext(project_name="demo-service"))
+    assert "id: SPEC-0001" in rendered
+    assert "## 1. Objective" in rendered
+    assert "## 11. Execution guardrails (for agents and humans)" in rendered
+    assert "Spec template v2.0 (demo-service)" in rendered

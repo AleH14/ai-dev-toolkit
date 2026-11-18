@@ -1,33 +1,351 @@
-# Feature Specification: {{ project_name }}
+---
+# ── Spec metadata (YAML front-matter: machine-readable, Obsidian-friendly) ──
+id: SPEC-0001                     # unique, never reused
+title: "«Verb + object, e.g. Apply a discount coupon in the cart»"
+status: draft                     # draft | in-review | approved | implemented | superseded | deprecated
+owner: "«@person»"
+reviewers: ["«@reviewer-1»", "«@reviewer-2»"]
+created: «YYYY-MM-DD»
+updated: «YYYY-MM-DD»
+version: 1.0
+ticket: "«PROJ-123»"
+branch: "«feature/discount-coupon»"
+pr: "«#456»"
+size: full                        # full | lite  (see "Choosing a template" below)
+supersedes: null                  # «SPEC-0000» if this replaces another spec
+superseded_by: null
+related: ["[[spec-cart-totals]]"]
+tags: [spec, «area»]
+---
 
-**Status**: Draft  
-**Active Profiles**: {{ profiles | join(', ') }}
+# «SPEC-0001» — «Title»
+
+> **What this is.** A template for specifying **one unit of work** (a feature, service, endpoint
+> or technical story) under *spec-driven development*. A spec describes **what** to build, **within
+> which limits**, and **how it is verified**, in enough detail that a developer **or an AI agent**
+> can implement it without asking for extra context.
+>
+> **How to use it.** Copy this file as `spec-<area>-<slug>.md`, fill in the «angle-quoted» fields,
+> and delete the `<!-- guidance -->` comments and the _Example:_ blocks when you are done. Sections
+> marked _(optional)_ can be removed when they add nothing. **One spec per unit of work**: whatever
+> does not fit goes to **§3 Scope boundaries** and, if needed, into its own spec.
+>
+> **Choosing a template.** Use `spec-template-lite.en.md` when the unit is small (≈ one endpoint or
+> function, touches one component, no data migration, no new security surface). Otherwise use this one.
+
+<!--
+LEGEND (delete at the end)
+  «text»            placeholder: replace it with your content.
+  HTML comments     guidance for the author: not rendered; delete them.
+  > _Example:_      illustrative example: delete or replace it.
+  (optional)        include the section only if it adds something.
+  IDs               FR-xx functional requirement · BR-xx business rule · NFR-xx non-functional
+                    · TC-xx test case · A-xx assumption · Q-xx open question.
+Rule of thumb: if an agent or a colleague could not implement a section without asking you a
+question, it is missing detail. If they would have to GUESS, it belongs in §4 Assumptions or §15.
+-->
+
+**Summary (TL;DR).** «2–3 sentences: the outcome this spec delivers, for whom, and why now.»
 
 ---
 
-## User Scenarios & Acceptance Criteria
+## 1. Objective
 
-### User Story 1 (Priority: P1) 🎯 MVP
+<!-- The outcome, not the implementation. 1–3 sentences. -->
 
-**Goal**: Core feature objective for {{ project_name }}.
+«Describe the concrete outcome this spec enables and why it matters.»
 
-**Independent Test**: Verification procedure for Story 1.
+> _Example:_ Let a user apply a discount coupon to the cart before paying, validating the coupon's
+> date range and usage cap, so that the total reflects the correct discount.
 
-**Acceptance Criteria**:
-1. Given prerequisite state, When action occurs, Then expected outcome happens.
+## 2. Context and motivation
+
+<!-- Background, the problem, what happens today without it, why now. Link prior specs / ADRs. -->
+
+«What situation or problem motivates this work?»
+
+> _Example:_ Support applies coupons by hand today, which is slow and error-prone. Sales needs
+> self-service before the end-of-year campaign. Related: [[spec-cart-totals]].
+
+## 3. Goals and scope boundaries
+
+<!-- Goals must be verifiable. Boundaries keep scope from creeping in.
+     Non-goal  = something we DECIDED not to do (with the reason).
+     Elsewhere = something someone else does (link the spec / owner). -->
+
+**Goals**
+- «Measurable outcome 1»
+- «Measurable outcome 2»
+
+**Non-goals** (decided not to do, and why)
+- «…»
+
+**Handled elsewhere** (spec / owner that covers it)
+- «Topic → [[other-spec]] / @owner»
+
+> _Example:_ Goal: validate and apply percentage and fixed-amount coupons.
+> Non-goal: stacking several coupons (product decision, 2026-10). Elsewhere: creating and
+> administering coupons → [[spec-coupon-admin]].
+
+## 4. Assumptions and glossary
+
+<!-- Make implicit knowledge explicit. An agent fills every gap with a plausible guess. If you do
+     not write the assumption down, it will invent one. If an assumption turns out false, the spec
+     must be revisited. -->
+
+**Assumptions**
+- **A-01** «e.g. The user is already authenticated when reaching the cart.»
+- **A-02** «e.g. All amounts are in a single currency (USD).»
+
+**Glossary** _(optional; domain terms with a precise meaning here)_
+
+| Term | Meaning in this spec |
+| --- | --- |
+| «Coupon» | «A code with a discount type, value, validity window and usage cap.» |
+| «Use» | «A coupon counts as used when the order is paid, not when it is applied to the cart.» |
+
+## 5. Scope and location
+
+<!-- Where the change lives and what it is built with. Drop rows that do not apply. -->
+
+- **Component / service:** «module, service or area name»
+- **Bounded context:** «domain it belongs to» _(optional)_
+- **Stack / technology:** «language + framework + datastore» _(or "project default")_
+- **Data it owns:** «tables / collections this unit writes» _(optional)_
+- **Data it shares:** «read-only or jointly-owned data: coordinate» _(optional)_
+
+> _Example:_ Service `checkout`; Python 3.12 + FastAPI + PostgreSQL; owns `cart_discounts`;
+> reads (never writes) `coupons`.
+
+## 6. Expected behaviour
+
+<!-- The heart of the spec: observable behaviour, step by step, with its rules. -->
+
+«Short prose: actor, trigger, and outcome.»
+
+**Main flow (REQUIRED)**
+1. «Observable step 1»
+2. «Observable step 2»
+3. «…»
+
+**Alternative flows** _(optional)_
+- «A valid variation and its outcome»
+
+**Exception handling (REQUIRED)**
+<!-- Each error: condition → error code (§7) → state afterwards. "No side effects" must be explicit. -->
+- «Condition» → `«ERROR_CODE»` → «state after: e.g. cart unchanged, nothing persisted»
+
+**Business rules (preserve exactly)**
+- **BR-01 «Rule name»**: «what the rule requires, in one sentence».
+  - Logic: «condition → result, deterministic»
+  - Triggers when: «activation condition»
+  - Exceptions / limits: «where it does not apply»
+
+> _Example (rule):_ **BR-01 Coupon is current**: a coupon applies only if today's date (in the
+> store's time zone) falls within `[start, end]` **inclusive**, and `uses < cap`. Otherwise it is
+> rejected with `COUPON_EXPIRED` or `COUPON_EXHAUSTED` and the total does not change. The cap check
+> and the increment must be atomic (see NFR-03).
+
+**State transitions** _(optional; when the entity has a lifecycle)_
+```text
+«draft → submitted → approved | rejected»   (who / what triggers each transition)
+```
+
+## 7. Input / output contract
+
+<!-- The exact interface. If you replace or refactor something that exists, include examples
+     captured from the current system as an EQUIVALENCE contract: the new one must reproduce them. -->
+
+**Interface:** «`POST /path` · `function(params)` · event / message»
+**Auth:** «who may call it: role / scope / ownership rule»
+
+**Data model** _(optional)_
+```text
+«field: type (constraints, precision, units). Amounts as decimal strings, never float.»
+```
+
+**Examples (input → output)**
+```json
+// request
+{ "...": "..." }
+// response 200
+{ "...": "..." }
+```
+
+**Error catalogue**
+<!-- Clients must branch on `code`, never on `message`. -->
+
+| HTTP | `code` | When | Retryable |
+| --- | --- | --- | --- |
+| «422» | «`COUPON_EXPIRED`» | «outside the validity window» | «No» |
+| «409» | «`COUPON_EXHAUSTED`» | «usage cap reached» | «No» |
+
+> _Example:_ `POST /cart/{id}/coupon` with `{"code":"XMAS20"}` on a 100.00 cart →
+> `200 {"status":"applied","discount":"20.00","total":"80.00"}`. Expired coupon →
+> `422 {"code":"COUPON_EXPIRED","message":"Coupon not valid or expired"}`.
+
+**Compatibility** _(optional)_: «breaking change? versioning, migration of existing data, deprecation plan»
+
+## 8. Dependencies and integration
+
+<!-- Treat calls to other services as contracts (API / event), not in-process calls.
+     State what happens when each dependency is slow or down. -->
+
+| Depends on | How | If it fails / times out |
+| --- | --- | --- |
+| «coupons-svc `GET /v1/coupons/{code}`» | «sync HTTP, 300 ms timeout» | «reject with `COUPON_UNAVAILABLE`, cart unchanged» |
+
+**Exposes / emits:** «e.g. `coupon.applied` event: schema link, consumers»
+
+## 9. Security and privacy
+
+<!-- Short, but never empty. Write "N/A: reason" if truly not applicable. -->
+
+- **Authorization:** «who can do this; how ownership is checked, e.g. cart belongs to caller»
+- **Input validation:** «formats, lengths, allowed characters, rate limits»
+- **Sensitive data:** «PII / secrets touched; what must never be logged»
+- **Abuse cases:** «e.g. brute-forcing coupon codes → rate limit per user/IP»
+
+## 10. Constraints and non-functional requirements
+
+<!-- The known traps that produce "plausible" bugs. Give each the WHY and how to avoid it.
+     Always consider: precision, concurrency / race conditions, idempotency, time zones,
+     performance budgets, backward compatibility. -->
+
+- **NFR-01 «Name»**: «requirement» · _why:_ «…» · _how to avoid the mistake:_ «…»
+- **NFR-02 «…»**
+
+> _Example:_
+> **NFR-01 Precision**: compute in `Decimal`, round half-up to 2 places only at the end · _why:_
+> float loses cents.
+> **NFR-02 Idempotency**: applying the same coupon twice yields the same cart, not a double discount.
+> **NFR-03 Concurrency**: the cap check and the use increment run in one atomic operation (e.g.
+> `UPDATE … SET uses = uses + 1 WHERE uses < cap`) · _why:_ two simultaneous checkouts can both
+> pass a read-then-write check and exceed the cap.
+> **NFR-04 Performance**: p95 < 200 ms for `POST /cart/{id}/coupon` at 50 rps.
+
+## 11. Execution guardrails (for agents and humans)
+
+<!-- What keeps an implementation inside its lane. Be concrete: paths and commands, not principles. -->
+
+**May change**
+- «`services/checkout/coupon/**`, `services/checkout/tests/**`»
+
+**Must not change** (without asking first)
+- «Public API contracts other than the one in §7 · shared config · DB migrations of tables not owned (§5) · dependency versions»
+
+**Verify with** (run before declaring a step done)
+```bash
+«make test        # or: pytest services/checkout -q»
+«make lint typecheck»
+```
+
+**Always / Ask first / Never**
+- **Always:** «write or update tests for every BR and TC · keep the error catalogue in sync»
+- **Ask first:** «adding a dependency · changing a schema · any deviation from §7 · when an assumption in §4 looks false»
+- **Never:** «skip or weaken a failing test to make it pass · log PII · hard-code secrets»
+
+**When blocked or uncertain:** stop, state the question as a new **Q-xx** in §15, and do not guess.
+
+## 12. References and materials
+
+<!-- Order by priority to protect the implementer's (and the agent's) attention. -->
+
+**Read first**
+- «`path/to/relevant/code`: what it does and why it matters here»
+
+**Consult if needed**
+- «Design / ADR / doc link»
+- «General playbook for cross-cutting conventions: [[general-playbook]]»
+
+## 13. Acceptance criteria
+
+<!-- Each test states its type and the requirement(s) it covers. Prefer Given / When / Then so
+     tests can be written almost mechanically.
+     Types: FUNCTIONAL · EDGE · INTEGRATION · EQUIVALENCE · NON-FUNCTIONAL · SECURITY -->
+
+- **TC-01** [FUNCTIONAL] covers BR-01: «Given … When … Then …»
+- **TC-02** [EDGE] covers BR-01: «Given … When … Then …»
+- **TC-03** [INTEGRATION] covers «…»: «…»
+- **TC-04** [EQUIVALENCE] «same input → same output as the current system» _(if replacing something)_
+- **TC-05** [NON-FUNCTIONAL] covers NFR-03: «…»
+
+> _Example:_
+> **TC-02** [EDGE] covers BR-01: *Given* coupon `XMAS20` ends `2026-12-31`, *when* it is applied at
+> `2026-12-31T23:59` store time, *then* it is applied. At `2027-01-01T00:00` it is rejected with
+> `COUPON_EXPIRED`.
+> **TC-05** [NON-FUNCTIONAL] covers NFR-03: *Given* a coupon with `cap=1, uses=0`, *when* two
+> checkouts apply it concurrently, *then* exactly one succeeds and `uses = 1`.
+
+**Traceability check**: every BR-xx and NFR-xx is covered by at least one TC.
+
+| Requirement | Covered by |
+| --- | --- |
+| «BR-01» | «TC-01, TC-02» |
+| «NFR-03» | «TC-05» |
+
+<details><summary><b>Test mini-spec (optional, for non-trivial cases)</b></summary>
+
+> **TC-01: «title»** · _Type:_ FUNCTIONAL · _Covers:_ BR-01
+> - **Preconditions / fixtures:** «…»
+> - **Steps:** 1) «…» 2) «…»
+> - **Expected result:** «observable assertions»
+> - **Test data:** «concrete inputs → expected output»
+> - **Variants:** «…»
+
+</details>
+
+**Definition of Done**
+- [ ] All TCs pass; the traceability table has no gaps.
+- [ ] "Verify with" commands (§11) pass locally and in CI.
+- [ ] Code review confirms: «key invariants: types, operators, validation order, atomicity»
+- [ ] Security items in §9 verified.
+- [ ] Docs / error catalogue / changelog updated; spec `status` set to `implemented`.
+
+## 14. Implementation plan
+
+<!-- SUGGESTED, not prescriptive. Small steps, each with a checkpoint, so an agent can work
+     incrementally and stop at a verifiable state. -->
+
+| # | Step | Done when |
+| --- | --- | --- |
+| 1 | «Data model + migration» | «migration applies and rolls back cleanly» |
+| 2 | «Validation logic for BR-01» | «TC-01, TC-02 pass» |
+| 3 | «Endpoint + error catalogue» | «TC-03 passes; contract matches §7» |
+
+## 15. Open questions and decisions
+
+<!-- RULE: a spec cannot move to `approved` while any Q-xx is open. -->
+
+- [ ] **Q-01** «Unresolved question» → «who decides» · «by when»
+- **D-01** («YYYY-MM-DD») «Decision taken»: «why» · «link to ADR if any»
+
+## 16. Risks and mitigations _(optional)_
+
+| Risk | Impact | Likelihood | Mitigation |
+| --- | --- | --- | --- |
+| «…» | High/Med/Low | High/Med/Low | «…» |
+
+## 17. Observability and rollout _(optional)_
+
+<!-- For units that get deployed. -->
+
+- **Metrics / logs:** «what proves it works in production, e.g. applied vs rejected by `code`»
+- **Alerts:** «threshold → who is paged»
+- **Health check:** «endpoint / readiness signal»
+- **Rollout and rollback:** «feature flag, canary %, how to revert, data clean-up if reverted»
 
 ---
 
-## Technical Requirements
+## Changelog
 
-- **TR-001**: System must support {{ project_name }} operating requirements.
-{% for tool in tools %}
-- Must integrate with tool: `{{ tool }}`
-{% endfor %}
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 1.0 | «YYYY-MM-DD» | «@person» | Initial draft |
 
----
+<!-- If the spec changes AFTER implementation starts, bump the version and note what changed, so
+     everyone knows which version the code implements. -->
 
-## Out of Scope
-
-- Unrequested refactoring or features outside the defined scope.
-
+<sub>Spec template v2.0 ({{ project_name }}) · Sections 1–14 mirror the structure of our generated playbooks; 15–17 are
+standard complements. For cross-cutting conventions ("how to build any X"), keep a project-wide
+**general playbook** and link it from §12.</sub>

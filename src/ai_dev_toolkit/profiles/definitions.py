@@ -14,7 +14,7 @@ STANDARD_PROFILES: list[TechnologyProfile] = [
             "testing/strict-tdd",
         ],
         required_tools=["python", "uv"],
-        default_templates=["AGENTS.md.j2", "README.md.j2"],
+        default_templates=["AGENTS.md.j2", "README.md.j2", "SPEC.md.j2"],
         suggested_skills=["sdd-workflow"],
     ),
     TechnologyProfile(
@@ -28,7 +28,7 @@ STANDARD_PROFILES: list[TechnologyProfile] = [
             "testing/strict-tdd",
         ],
         required_tools=["node", "npm"],
-        default_templates=["AGENTS.md.j2", "README.md.j2"],
+        default_templates=["AGENTS.md.j2", "README.md.j2", "SPEC.md.j2"],
         suggested_skills=["sdd-workflow"],
     ),
     TechnologyProfile(
@@ -41,7 +41,7 @@ STANDARD_PROFILES: list[TechnologyProfile] = [
             "security/no-hardcoded-secrets",
         ],
         required_tools=["docker"],
-        default_templates=["AGENTS.md.j2", "README.md.j2"],
+        default_templates=["AGENTS.md.j2", "README.md.j2", "SPEC.md.j2"],
         suggested_skills=["sdd-workflow"],
     ),
     TechnologyProfile(
@@ -54,7 +54,7 @@ STANDARD_PROFILES: list[TechnologyProfile] = [
             "security/no-hardcoded-secrets",
         ],
         required_tools=["docker", "git"],
-        default_templates=["AGENTS.md.j2", "ARCHITECTURE.md.j2", "README.md.j2"],
+        default_templates=["AGENTS.md.j2", "ARCHITECTURE.md.j2", "README.md.j2", "SPEC.md.j2"],
         suggested_skills=["sdd-workflow"],
     ),
     TechnologyProfile(
@@ -67,7 +67,7 @@ STANDARD_PROFILES: list[TechnologyProfile] = [
             "standards/cross-platform-hygiene",
         ],
         required_tools=["python", "uv"],
-        default_templates=["AGENTS.md.j2", "README.md.j2"],
+        default_templates=["AGENTS.md.j2", "README.md.j2", "SPEC.md.j2"],
         suggested_skills=["sdd-workflow"],
     ),
 ]

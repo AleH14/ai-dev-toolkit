@@ -13,6 +13,8 @@ def test_standard_profiles_count() -> None:
     assert len(STANDARD_PROFILES) == 5
     names = {p.name for p in STANDARD_PROFILES}
     assert names == {"python", "node", "docker", "cloud", "ml"}
+    for profile in STANDARD_PROFILES:
+        assert "SPEC.md.j2" in profile.default_templates
 
 
 def test_profile_model_forbid_extra() -> None:
