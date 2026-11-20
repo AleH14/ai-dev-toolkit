@@ -150,10 +150,27 @@ ai sync --strategy keep
 | Agent | Config File | Rule Partitioning | Native Capabilities |
 |:---|:---|:---|:---|
 | **GitHub Copilot** | `.github/copilot-instructions.md` | Single file instructions | Copilot Workspace & IDE chat |
-| **Claude Code** | `CLAUDE.md` | Single file compact rules | CLI bash tool, code editing |
+| **Claude Code** | `CLAUDE.md` & `.claude/` | Partitioned `.claude/rules/*.md` | Enforced permissions (`settings.json`), skills, subagents |
 | **OpenAI Codex** | `.codex/instructions.md` | Single file prompt instructions | Cloud sandbox, repo indexing |
 | **Google Antigravity** | `AGENTS.md` & `.gemini/rules/*.md` | Partitioned modular rules | Multi-agent workflows, sidecars, skills |
 | **Devin** | `.devin/instructions.md` | Autonomous runbook & playbooks | Headless agent execution, automated tasks |
+
+### Claude Code Layout
+
+`--agent claude` generates a slim `CLAUDE.md` index plus a native `.claude/` directory:
+
+```text
+CLAUDE.md                     # profiles, toolchain, boundaries, index
+.claude/
+  settings.json               # permissions: allow / ask / deny
+  rules/<domain>.md           # one file per canonical rule domain (8)
+  skills/<id>/SKILL.md        # sdd-workflow, doctor-environment, git-workflow
+  agents/<name>.md            # code-reviewer, spec-writer
+```
+
+`settings.json` asks before `git commit`, `git push`, and `gh pr create`, and denies
+force-push, `git reset --hard`, and reading `.env` / `secrets/`. Personal overrides belong in
+`.claude/settings.local.json`, which the toolkit never generates; keep it out of version control.
 
 ---
 
