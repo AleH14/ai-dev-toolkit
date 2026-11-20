@@ -91,11 +91,14 @@ def test_copilot_adapter_generation() -> None:
 
 
 def test_claude_adapter_generation() -> None:
-    """Verify ClaudeAdapter generates CLAUDE.md with behavioral rules."""
+    """Verify ClaudeAdapter generates CLAUDE.md with behavioral rules.
+
+    The full `.claude/` tree is covered in tests/test_claude_adapter.py (SPEC-008).
+    """
     adapter = ClaudeAdapter()
     assert adapter.id == "claude"
     assert adapter.config_file_path == Path("CLAUDE.md")
-    assert adapter.target_files == [Path("CLAUDE.md")]
+    assert adapter.target_files[0] == Path("CLAUDE.md")
 
     context = AdapterContext(
         project_name="service-x",
@@ -104,7 +107,6 @@ def test_claude_adapter_generation() -> None:
         rules=CANONICAL_RULES[:2],
     )
     artifacts = adapter.generate(context)
-    assert len(artifacts) == 1
     artifact = artifacts[0]
     assert artifact.target_path == Path("CLAUDE.md")
     assert "Project Instructions & Memory: service-x" in artifact.content

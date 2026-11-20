@@ -12,3 +12,6 @@ class SkillDefinition(BaseModel):
     display_name: str
     description: str
     supported_agents: list[str] = Field(default_factory=list)
+    instructions: str = Field(
+        default="", description="Markdown procedure body rendered into agent skill files"
+    )
